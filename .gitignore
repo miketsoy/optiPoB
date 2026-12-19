@@ -1,0 +1,42 @@
+# This repository is an overlay for Path of Building Community (PoE2) v0.26.0.
+# The upstream PoB distribution is not part of the repository: ignore all
+# root entries and then whitelist only project/overlay files.
+/*
+!/.gitignore
+!/README.md
+!/patches/
+!/optimizer_ui/
+!/_pob_headless/
+!/duelist_70_optimized.xml
+!/duelist_70_ehp60_optimized.xml
+!/duelist_70_optimized_allstr.xml
+!/pareto_front.json
+
+# From stock PoB directories track only files modified or added by this project.
+!/Modules/
+/Modules/*
+!/Modules/Build.lua
+!/Modules/CalcActiveSkill.lua
+!/Modules/OptimizerBridge.lua
+!/Modules/OptimizerPanel.lua
+
+!/Classes/
+/Classes/*
+!/Classes/TreeTab.lua
+!/Classes/PassiveTreeView.lua
+
+# Local Python environment, history archive, caches, logs.
+.venv-optimizer-ui/
+_archive/
+__pycache__/
+*.py[cod]
+optimizer_bridge_discovery/
+*.log
+
+# Runtime/generated optimizer state (kept locally, not committed).
+_pob_headless/opt2/out/*.pkl
+_pob_headless/opt2/out/item_sets/
+_pob_headless/opt2/out/optimizer_constraints.json
+_pob_headless/opt2/out/optimizer_ui_prefs.json
+_pob_headless/opt2/out/_test_*
+_pob_headless/opt2/out/test_constraints_repair.json
